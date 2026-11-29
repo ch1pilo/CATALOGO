@@ -245,6 +245,17 @@
                         <option value="3">Próximamente</option>
                     </select>
                 </div>
+                <div class="form-group">
+                    <label for="producto-mas-vendido">Más vendido</label>
+                    <select id="producto-mas-vendido" name="es_mas_vendido">
+                        <option value="false">No</option>
+                        <option value="true">Sí</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="producto-orden-mas-vendido">Orden en más vendidos (menor = primero)</label>
+                    <input name="orden_mas_vendido" type="number" id="producto-orden-mas-vendido" min="0" value="0">
+                </div>
                 <button type="submit">Guardar Producto</button>
             </form>
             

@@ -3,6 +3,7 @@ from django.shortcuts import render
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required, login_required
 from django.http import JsonResponse
+from django.urls import reverse
 from .models import Producto, Modelo, Color, Talla, Marca, ImagenProducto, TipoMarca
 from .imagenes import agregar_imagenes, eliminar_imagen, MAX_FOTOS_POR_COLOR
 from django.views.decorators.http import require_POST
@@ -33,6 +34,15 @@ def logear (request):
     
 def logout(request):
     auth_logout(request)
+    return redirect('login')
+
+def csrf_fallo(request, reason=""):
+    aviso = 'Tu sesión expiró. Vuelve a intentarlo.'
+    es_ajax = (request.headers.get('X-Requested-With') == 'XMLHttpRequest'
+               or 'application/json' in request.headers.get('Content-Type', ''))
+    if es_ajax:
+        return JsonResponse({'error': 'csrf', 'redirect': reverse('login')}, status=403)
+    messages.warning(request, aviso)
     return redirect('login')
 
 def autenticar_usuario(request):
@@ -542,6 +552,8 @@ def guardar_producto(request):
             precio = request.POST.get('precio')
             precio_descuento = request.POST.get('descuento', None)
             stock = request.POST.get('stock', 0)
+            es_mas_vendido = request.POST.get('es_mas_vendido') == 'true'
+            orden_mas_vendido = request.POST.get('orden_mas_vendido') or 0
             
             logger.debug('hasta aqui todo bien')
             
@@ -570,7 +582,9 @@ def guardar_producto(request):
                 modelo_id=modelo_id,
                 precio=precio,
                 precio_descuento=precio_descuento if precio_descuento else None,
-                stock=stock
+                stock=stock,
+                es_mas_vendido=es_mas_vendido,
+                orden_mas_vendido=orden_mas_vendido
             )
             
             # Agregar colores y tallas
@@ -641,6 +655,8 @@ def editar_producto(request, producto_id):
         precio_descuento = request.POST.get('precio_descuento')
         stock = request.POST.get('stock')
         activo = request.POST.get('activo') == 'true'
+        es_mas_vendido = request.POST.get('es_mas_vendido') == 'true'
+        orden_mas_vendido = int(request.POST.get('orden_mas_vendido') or 0)
 
         antesComa = precio.split(',')
         if len(antesComa) > 1:
@@ -658,6 +674,8 @@ def editar_producto(request, producto_id):
             producto.precio_descuento = precio_descuento if precio_descuento else None
             producto.stock = int(stock) if stock else 0
             producto.activo = activo
+            producto.es_mas_vendido = es_mas_vendido
+            producto.orden_mas_vendido = orden_mas_vendido
             
             logger.debug(f'vamos bien hasta aqui 2 {producto.precio} {producto.precio_descuento} {producto.stock} {producto.activo}')
             # Guardar cambios
@@ -804,8 +822,13 @@ def catalogo_principal(request):
     for color in colores:
         logger.debug(f'{color.nombre} hola')
         
+    mas_vendidos = Producto.objects.filter(
+        activo=True, es_mas_vendido=True, modelo__tipoProducto__nombre='Calzado'
+    ).select_related('modelo__marca').prefetch_related('colores', 'imagenes').order_by('orden_mas_vendido', 'id')
+
     context = {
         'productos': productos,
+        'mas_vendidos': mas_vendidos,
         'marcas': listamarca,
         'colores': colores,
     }

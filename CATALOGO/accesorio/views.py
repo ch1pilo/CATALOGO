@@ -23,7 +23,7 @@ def catalogo_accesorio(request):
     marcas = Marca.objects.filter(tipoProducto__nombre='Accesorio')
     listamarca = []
     for marca in marcas:
-        logger.debug(f'marca : {marca.nombre} ')
+        logger.debug(f'KOKOmarca : {marca.nombre} ')
         for producto in productos:
             logger.debug(f'producto : {producto.modelo.marca.nombre} = {marca.nombre}')
             if producto.modelo.marca.nombre == marca.nombre:
@@ -91,7 +91,7 @@ def detalle_producto(request, producto_id):
     return render(request, 'detalle_producto.html', context)
 
 @csrf_exempt  # ¡IMPORTANTE! Añade este decorador
-def filtrar_productosRopa(request):
+def filtrar_productosAccesorio(request):
     if request.method == 'POST':
         try:
             data = json.loads(request.body)

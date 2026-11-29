@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141118">
+<title>Maqueta: inicio con Más vendidos — EMPI Shoes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="brand" href="#"><img src="../../CATALOGO/catalogoGeneral/static/img/logoPng.webp" alt="" width="36" height="36"><span class="brand-name">EMPI <b>Shoes</b></span></a>
+    <nav class="desk-nav" aria-label="Principal">
+      <a href="#" aria-current="page">Zapatos</a>
+      <a href="#">Ropa</a>
+      <a href="#">Accesorios</a>
+      <a href="#">Ofertas</a>
+      <a href="#">Contacto</a>
+    </nav>
+    <a class="icon-btn header-wa" href="#" aria-label="Escribir por WhatsApp"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.8.8c-.9-.3-1.9-1.3-2.2-2.2l.8-.8-1-2L9 9.5z"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- BANNER DE INICIO: sin cambios respecto al sitio actual -->
+  <section class="hero dark" id="inicio" aria-labelledby="hero-title">
+    <div class="container">
+      <p class="eyebrow">Colección 2026 · Maracaibo</p>
+      <h1 class="display hero-title" id="hero-title">Pisa con <span class="accent">carácter</span></h1>
+      <p class="hero-sub">Calzado deportivo y casual con las últimas tendencias y marcas exclusivas.</p>
+    </div>
+    <div class="hero-stage">
+      <span class="hero-num" id="hero-num" aria-hidden="true">01</span>
+      <div class="cf cf--hero" id="hero-cf" role="group" aria-roledescription="carrusel" aria-label="Productos destacados" tabindex="0">
+        <div class="cf-track">
+          <a class="cf-item" href="#" draggable="false" data-brand="Nike" data-name="Air Force 1" data-price="$95">
+            <span class="disc"><img src="../../CATALOGO/media/productos/2025/08/23/aire_force_1.jpg" alt="Nike Air Force 1" draggable="false"></span>
+          </a>
+          <a class="cf-item" href="#" draggable="false" data-brand="Nike" data-name="Dunk Low" data-price="$89" data-old="$110">
+            <span class="disc"><img src="../../CATALOGO/media/productos/2025/08/23/descarga.jpg" alt="Nike Dunk Low" draggable="false"></span>
+          </a>
+          <a class="cf-item" href="#" draggable="false" data-brand="Adidas" data-name="Retro Runner" data-price="$78">
+            <span class="disc"><img src="../../CATALOGO/media/productos/2025/08/27/retro_1.jpg" alt="Adidas Retro Runner" draggable="false"></span>
+          </a>
+          <a class="cf-item" href="#" draggable="false" data-brand="Puma" data-name="Street Classic" data-price="$64">
+            <span class="disc"><img src="../../CATALOGO/media/productos/2025/08/23/descarga_2.jpg" alt="Puma Street Classic" draggable="false"></span>
+          </a>
+          <a class="cf-item" href="#" draggable="false" data-brand="Adidas" data-name="Campus 00s" data-price="$99" data-old="$120">
+            <span class="disc"><img src="../../CATALOGO/media/productos/2025/08/25/descarga.jpg" alt="Adidas Campus 00s" draggable="false"></span>
+          </a>
+          <a class="cf-item" href="#" draggable="false" data-brand="Nike" data-name="Court Vision" data-price="$72">
+            <span class="disc"><img src="../../CATALOGO/media/productos/2025/08/27/retro_2.jpg" alt="Nike Court Vision" draggable="false"></span>
+          </a>
+        </div>
+        <span class="cf-floor" aria-hidden="true"></span><span class="cf-ring" aria-hidden="true"></span>
+        <button class="cf-arrow cf-prev" type="button" aria-label="Producto anterior"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="cf-arrow cf-next" type="button" aria-label="Producto siguiente"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="cf-controls">
+        <div class="cf-dots" id="hero-dots"></div>
+        <button class="cf-pause" type="button" aria-label="Pausar carrusel" aria-pressed="false"><span class="ico-pause"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></span><span class="ico-play"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg></span></button>
+      </div>
+    </div>
+    <div class="container">
+      <div class="hero-info" aria-live="polite">
+        <div class="hi-text">
+          <p class="hi-brand" id="hi-brand"></p>
+          <h2 class="display hi-name" id="hi-name"></h2>
+          <p class="hi-price"><strong id="hi-price"></strong><s id="hi-old"></s></p>
+        </div>
+        <a class="btn btn-light" id="hi-link" href="#catalogo">Ver producto <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><span>Pedidos por WhatsApp</span><span>Marcas exclusivas</span><span>Últimas tendencias</span><span>Maracaibo</span></div>
+
+  <!-- NUEVO: MÁS VENDIDOS.
+       En Django va dentro de {% if mas_vendidos %} ... {% endif %}: la sección se OCULTA POR COMPLETO
+       si el administrador no marca ningún producto como "más vendido".
+       Escritorio: grilla de una fila (hasta 6). Celular: carrusel horizontal deslizable (scroll-snap). -->
+  <section class="mv" id="mas-vendidos" aria-labelledby="mv-title">
+    <div class="container">
+      <div class="mv-head">
+        <h2 class="display sec-title" id="mv-title">Más <span class="accent-ink">vendidos</span></h2>
+        <p class="mv-hint">Desliza <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+      </div>
+      <div class="mv-track-wrap">
+        <div class="mv-track" role="list" aria-label="Productos más vendidos">
+            <article class="card">
+              <a class="card-link" href="#" draggable="false">
+                <span class="card-idx" aria-hidden="true">01</span>
+                <span class="card-media">
+                  <span class="disc"><img src="../../CATALOGO/media/productos/2025/08/23/aire_force_1.jpg" alt="Nike Air Force 1" loading="lazy" draggable="false"></span>
+                  
+                </span>
+                <span class="card-body">
+                  <span class="brand-tag">Nike</span>
+                  <h3 class="card-title">Air Force 1</h3>
+                  <span class="price"><strong>$95</strong></span>
+                  <span class="dots" role="group" aria-label="Colores disponibles"><span class="dot dot--blanco" role="img" aria-label="Color blanco"></span><span class="dot dot--negro" role="img" aria-label="Color negro"></span><span class="dot dot--rojo" role="img" aria-label="Color rojo"></span></span>
+                  <span class="chip chip-ok">Disponible</span>
+                </span>
+              </a>
+            </article>
+            <article class="card">
+              <a class="card-link" href="#" draggable="false">
+                <span class="card-idx" aria-hidden="true">02</span>
+                <span class="card-media">
+                  <span class="disc"><img src="../../CATALOGO/media/productos/2025/08/23/descarga.jpg" alt="Nike Dunk Low" loading="lazy" draggable="false"></span>
+                  <span class="badge">-19%</span>
+                </span>
+                <span class="card-body">
+                  <span class="brand-tag">Nike</span>
+                  <h3 class="card-title">Dunk Low</h3>
+                  <span class="price"><strong>$89</strong><s aria-label="Precio anterior">$110</s></span>
+                  <span class="dots" role="group" aria-label="Colores disponibles"><span class="dot dot--negro" role="img" aria-label="Color negro"></span><span class="dot dot--blanco" role="img" aria-label="Color blanco"></span></span>
+                  <span class="chip chip-warn">Pocas unidades</span>
+                </span>
+              </a>
+            </article>
+            <article class="card">
+              <a class="card-link" href="#" draggable="false">
+                <span class="card-idx" aria-hidden="true">03</span>
+                <span class="card-media">
+                  <span class="disc"><img src="../../CATALOGO/media/productos/2025/08/27/retro_1.jpg" alt="Adidas Retro Runner" loading="lazy" draggable="false"></span>
+                  
+                </span>
+                <span class="card-body">
+                  <span class="brand-tag">Adidas</span>
+                  <h3 class="card-title">Retro Runner</h3>
+                  <span class="price"><strong>$78</strong></span>
+                  <span class="dots" role="group" aria-label="Colores disponibles"><span class="dot dot--azul" role="img" aria-label="Color azul"></span><span class="dot dot--gris" role="img" aria-label="Color gris"></span><span class="dot dot--negro" role="img" aria-label="Color negro"></span><span class="dot dot--blanco" role="img" aria-label="Color blanco"></span><span class="dots-more">+1</span></span>
+                  <span class="chip chip-ok">Disponible</span>
+                </span>
+              </a>
+            </article>
+            <article class="card">
+              <a class="card-link" href="#" draggable="false">
+                <span class="card-idx" aria-hidden="true">04</span>
+                <span class="card-media">
+                  <span class="disc"><img src="../../CATALOGO/media/productos/2025/08/23/descarga_2.jpg" alt="Puma Street Classic" loading="lazy" draggable="false"></span>
+                  
+                </span>
+                <span class="card-body">
+                  <span class="brand-tag">Puma</span>
+                  <h3 class="card-title">Street Classic</h3>
+                  <span class="price"><strong>$64</strong></span>
+                  <span class="dots" role="group" aria-label="Colores disponibles"><span class="dot dot--gris" role="img" aria-label="Color gris"></span></span>
+                  <span class="chip chip-ok">Disponible</span>
+                </span>
+              </a>
+            </article>
+            <article class="card">
+              <a class="card-link" href="#" draggable="false">
+                <span class="card-idx" aria-hidden="true">05</span>
+                <span class="card-media">
+                  <span class="disc"><img src="../../CATALOGO/media/productos/2025/08/25/descarga.jpg" alt="Adidas Campus 00s" loading="lazy" draggable="false"></span>
+                  <span class="badge">-18%</span>
+                </span>
+                <span class="card-body">
+                  <span class="brand-tag">Adidas</span>
+                  <h3 class="card-title">Campus 00s</h3>
+                  <span class="price"><strong>$99</strong><s aria-label="Precio anterior">$120</s></span>
+                  <span class="dots" role="group" aria-label="Colores disponibles"><span class="dot dot--negro" role="img" aria-label="Color negro"></span><span class="dot dot--blanco" role="img" aria-label="Color blanco"></span><span class="dot dot--azul" role="img" aria-label="Color azul"></span></span>
+                  <span class="chip chip-ok">Disponible</span>
+                </span>
+              </a>
+            </article>
+            <article class="card">
+              <a class="card-link" href="#" draggable="false">
+                <span class="card-idx" aria-hidden="true">06</span>
+                <span class="card-media">
+                  <span class="disc"><img src="../../CATALOGO/media/productos/2025/08/27/retro_2.jpg" alt="Nike Court Vision" loading="lazy" draggable="false"></span>
+                  
+                </span>
+                <span class="card-body">
+                  <span class="brand-tag">Nike</span>
+                  <h3 class="card-title">Court Vision</h3>
+                  <span class="price"><strong>$72</strong></span>
+                  <span class="dots" role="group" aria-label="Colores disponibles"><span class="dot dot--blanco" role="img" aria-label="Color blanco"></span><span class="dot dot--rojo" role="img" aria-label="Color rojo"></span></span>
+                  <span class="chip chip-soon">Próximamente</span>
+                </span>
+              </a>
+            </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog" id="catalogo" aria-labelledby="cat-title">
+    <div class="container">
+      <div class="cat-head" id="categorias">
+        <h2 class="display sec-title" id="cat-title">Nuestros <span class="accent-ink">zapatos</span></h2>
+        <p class="count" id="count"><span class="count-n">06</span> modelos</p>
+      </div>
+      <div class="chips" role="group" aria-label="Categorías">
+        <a class="chip-cat" href="#" aria-current="page">Zapatos</a>
+        <a class="chip-cat" href="#">Ropa</a>
+        <a class="chip-cat" href="#">Accesorios</a>
+        <a class="chip-cat" href="#">Ofertas</a>
+      </div>
+      <button class="btn btn-outline filters-open" type="button" aria-expanded="false" aria-controls="filters-wrap"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filtros</button>
+
+      <div class="layout">
+        <div class="sheet-backdrop" hidden></div>
+        <div class="filters-wrap" id="filters-wrap" role="dialog" aria-label="Filtros" aria-modal="false">
+          <form class="filters" id="filters">
+            <div class="filters-head">
+              <h3>Filtros</h3>
+              <button class="icon-btn filters-close" type="button" aria-label="Cerrar filtros"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <fieldset class="fgroup">
+              <legend>Marca</legend>
+              <label class="check"><input type="checkbox" name="marca" value="1"><span>Adidas</span></label>
+              <label class="check"><input type="checkbox" name="marca" value="2"><span>Nike</span></label>
+              <label class="check"><input type="checkbox" name="marca" value="3"><span>Puma</span></label>
+            </fieldset>
+            <fieldset class="fgroup">
+              <legend>Precio</legend>
+              <label class="check"><input type="radio" name="precio" value="0-50"><span>Menos de $50</span></label>
+              <label class="check"><input type="radio" name="precio" value="50-100"><span>$50 – $100</span></label>
+              <label class="check"><input type="radio" name="precio" value="100-200"><span>$100 – $200</span></label>
+              <label class="check"><input type="radio" name="precio" value="200+"><span>Más de $200</span></label>
+            </fieldset>
+            <div class="filters-actions">
+              <button class="btn btn-outline filters-clear" id="limpiar-filtros" type="button">Limpiar filtros</button>
+              <button class="btn filters-apply" type="button">Ver resultados</button>
+            </div>
+          </form>
+        </div>
+
+        <section class="results" aria-label="Productos">
+          <div class="grid" id="grid">
+            <article class="card">
+              <a class="card-link" href="#" draggable="false">
+                <span class="card-idx" aria-hidden="true">01</span>
+                <span class="card-media">
+                  <span class="disc"><img src="../../CATALOGO/media/productos/2025/08/23/aire_force_1.jpg" alt="Nike Air Force 1" loading="lazy" draggable="false"></span>
+                  
+                </span>
+                <span class="card-body">
+                  <span class="brand-tag">Nike</span>
+                  <h3 class="card-title">Air Force 1</h3>
+                  <span class="price"><strong>$95</strong></span>
+                  <span class="dots" role="group" aria-label="Colores disponibles"><span class="dot dot--blanco" role="img" aria-label="Color blanco"></span><span class="dot dot--negro" role="img" aria-label="Color negro"></span><span class="dot dot--rojo" role="img" aria-label="Color rojo"></span></span>
+                  <span class="chip chip-ok">Disponible</span>
+                </span>
+              </a>
+            </article>
+            <article class="card">
+              <a class="card-link" href="#" draggable="false">
+                <span class="card-idx" aria-hidden="true">02</span>
+                <span class="card-media">
+                  <span class="disc"><img src="../../CATALOGO/media/productos/2025/08/23/descarga.jpg" alt="Nike Dunk Low" loading="lazy" draggable="false"></span>
+                  <span class="badge">-19%</span>
+                </span>
+                <span class="card-body">
+                  <span class="brand-tag">Nike</span>
+                  <h3 class="card-title">Dunk Low</h3>
+                  <span class="price"><strong>$89</strong><s aria-label="Precio anterior">$110</s></span>
+                  <span class="dots" role="group" aria-label="Colores disponibles"><span class="dot dot--negro" role="img" aria-label="Color negro"></span><span class="dot dot--blanco" role="img" aria-label="Color blanco"></span></span>
+                  <span class="chip chip-warn">Pocas unidades</span>
+                </span>
+              </a>
+            </article>
+            <article class="card">
+              <a class="card-link" href="#" draggable="false">
+                <span class="card-idx" aria-hidden="true">03</span>
+                <span class="card-media">
+                  <span class="disc"><img src="../../CATALOGO/media/productos/2025/08/27/retro_1.jpg" alt="Adidas Retro Runner" loading="lazy" draggable="false"></span>
+                  
+                </span>
+                <span class="card-body">
+                  <span class="brand-tag">Adidas</span>
+                  <h3 class="card-title">Retro Runner</h3>
+                  <span class="price"><strong>$78</strong></span>
+                  <span class="dots" role="group" aria-label="Colores disponibles"><span class="dot dot--azul" role="img" aria-label="Color azul"></span><span class="dot dot--gris" role="img" aria-label="Color gris"></span><span class="dot dot--negro" role="img" aria-label="Color negro"></span><span class="dot dot--blanco" role="img" aria-label="Color blanco"></span><span class="dots-more">+1</span></span>
+                  <span class="chip chip-ok">Disponible</span>
+                </span>
+              </a>
+            </article>
+            <article class="card">
+              <a class="card-link" href="#" draggable="false">
+                <span class="card-idx" aria-hidden="true">04</span>
+                <span class="card-media">
+                  <span class="disc"><img src="../../CATALOGO/media/productos/2025/08/23/descarga_2.jpg" alt="Puma Street Classic" loading="lazy" draggable="false"></span>
+                  
+                </span>
+                <span class="card-body">
+                  <span class="brand-tag">Puma</span>
+                  <h3 class="card-title">Street Classic</h3>
+                  <span class="price"><strong>$64</strong></span>
+                  <span class="dots" role="group" aria-label="Colores disponibles"><span class="dot dot--gris" role="img" aria-label="Color gris"></span></span>
+                  <span class="chip chip-ok">Disponible</span>
+                </span>
+              </a>
+            </article>
+            <article class="card">
+              <a class="card-link" href="#" draggable="false">
+                <span class="card-idx" aria-hidden="true">05</span>
+                <span class="card-media">
+                  <span class="disc"><img src="../../CATALOGO/media/productos/2025/08/25/descarga.jpg" alt="Adidas Campus 00s" loading="lazy" draggable="false"></span>
+                  <span class="badge">-18%</span>
+                </span>
+                <span class="card-body">
+                  <span class="brand-tag">Adidas</span>
+                  <h3 class="card-title">Campus 00s</h3>
+                  <span class="price"><strong>$99</strong><s aria-label="Precio anterior">$120</s></span>
+                  <span class="dots" role="group" aria-label="Colores disponibles"><span class="dot dot--negro" role="img" aria-label="Color negro"></span><span class="dot dot--blanco" role="img" aria-label="Color blanco"></span><span class="dot dot--azul" role="img" aria-label="Color azul"></span></span>
+                  <span class="chip chip-ok">Disponible</span>
+                </span>
+              </a>
+            </article>
+            <article class="card">
+              <a class="card-link" href="#" draggable="false">
+                <span class="card-idx" aria-hidden="true">06</span>
+                <span class="card-media">
+                  <span class="disc"><img src="../../CATALOGO/media/productos/2025/08/27/retro_2.jpg" alt="Nike Court Vision" loading="lazy" draggable="false"></span>
+                  
+                </span>
+                <span class="card-body">
+                  <span class="brand-tag">Nike</span>
+                  <h3 class="card-title">Court Vision</h3>
+                  <span class="price"><strong>$72</strong></span>
+                  <span class="dots" role="group" aria-label="Colores disponibles"><span class="dot dot--blanco" role="img" aria-label="Color blanco"></span><span class="dot dot--rojo" role="img" aria-label="Color rojo"></span></span>
+                  <span class="chip chip-soon">Próximamente</span>
+                </span>
+              </a>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="promo dark" id="ofertas" aria-labelledby="promo-title">
+    <div class="container promo-in">
+      <p class="promo-num display" aria-hidden="true">%</p>
+      <div class="promo-text">
+        <p class="eyebrow">Ofertas</p>
+        <h2 class="display promo-title" id="promo-title">Menos precio, mismo estilo</h2>
+        <p>Descuentos en modelos seleccionados de calzado, ropa y accesorios.</p>
+        <a class="btn" href="#">Ver ofertas <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <p class="footer-big" aria-hidden="true">EMPI<br>Shoes</p>
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#"><img src="../../CATALOGO/catalogoGeneral/static/img/logoPng.webp" alt="" width="36" height="36"><span class="brand-name">EMPI <b>Shoes</b></span></a>
+          <p>La mejor selección de zapatos, ropa y accesorios con las últimas tendencias y marcas exclusivas.</p>
+        </div>
+        <div>
+          <h3>Enlaces Rápidos</h3>
+          <ul class="flist flist--links">
+            <li><a href="#">Sobre Nosotros</a></li>
+            <li><a href="#">Testimonios</a></li>
+            <li><a href="#">Términos y Condiciones</a></li>
+            <li><a href="#">Política de Privacidad</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <ul class="flist">
+            <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Empishoesbusiness@gmail.com</span></li>
+            <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>+58 (412) 650-5112</span></li>
+            <li><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Venezuela, Zulia, Maracaibo, El Caujaro</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Síguenos</h3>
+          <div class="socials">
+            <a href="#" aria-label="WhatsApp"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.8.8c-.9-.3-1.9-1.3-2.2-2.2l.8-.8-1-2L9 9.5z"/></svg></a>
+            <a href="#" aria-label="TikTok"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M15 3c.4 2.4 2 4 4.5 4.2"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8v.01"/></svg></a>
+            <a href="#" aria-label="Telegram"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4 2-15z"/><path d="M9 13l12-9"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="copy">&copy; 2026 EMPI Shoes. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="Navegación principal">
+  <a href="#" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Zapatos</span></a>
+  <a href="#"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Categorías</span></a>
+  <a href="#"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><span>Ofertas</span></a>
+  <a href="#"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/></svg><span>Contacto</span></a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"><span></span></div>
+<script src="app.js"></script>
+</body>
+</html>

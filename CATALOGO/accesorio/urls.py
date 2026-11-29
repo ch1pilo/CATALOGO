@@ -8,7 +8,7 @@ urlpatterns = [
     path('catalogo_accesorio', views.catalogo_accesorio, name='catalogo_accesorio'),
 
     path('producto/<int:producto_id>/', views.detalle_producto, name='detalle_producto'),
-    path('filtrar-productosAccesorio/', views.filtrar_productosRopa, name='filtrar_productosRopa'),
+    path('filtrar-productosAccesorio/', views.filtrar_productosAccesorio, name='filtrar_productosAccesorio'),
     path('obtener-detalles-producto/<int:producto_id>/', views.obtener_detalles_producto, name='obtener_detalles_producto'),
 
 ]

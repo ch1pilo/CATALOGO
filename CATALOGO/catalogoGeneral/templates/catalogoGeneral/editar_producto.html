@@ -297,6 +297,19 @@
                 </select>
             </div>
             
+            <div class="form-group">
+                <label for="producto-mas-vendido">Más vendido</label>
+                <select id="producto-mas-vendido" name="es_mas_vendido">
+                    <option value="false" {% if not producto.es_mas_vendido %}selected{% endif %}>No</option>
+                    <option value="true" {% if producto.es_mas_vendido %}selected{% endif %}>Sí</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="producto-orden-mas-vendido">Orden en más vendidos (menor = primero)</label>
+                <input name="orden_mas_vendido" type="number" id="producto-orden-mas-vendido" min="0" value="{{ producto.orden_mas_vendido }}">
+            </div>
+            
             <button type="submit">Actualizar Producto</button>
         </form>
     </div>

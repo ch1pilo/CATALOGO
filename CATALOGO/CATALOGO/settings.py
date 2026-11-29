@@ -144,3 +144,4 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 LOGIN_URL = '/login/'  # Tu URL de login personalizada
 LOGIN_REDIRECT_URL = '/'  # Redirección después de login exitoso
 LOGOUT_REDIRECT_URL = '/'  # Redirección después de logout
+CSRF_FAILURE_VIEW = 'catalogoGeneral.views.csrf_fallo'

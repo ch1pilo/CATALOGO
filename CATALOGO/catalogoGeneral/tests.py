@@ -180,7 +180,8 @@ class VariasFotosPorColorTests(TestCase):
         c = Client(enforce_csrf_checks=True)
         c.login(username='admin', password='x')
         r = c.post(reverse('eliminar_imagen_producto', args=[img.id]))
-        self.assertEqual(r.status_code, 403)
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(r.url, '/login/')
         self.assertTrue(ImagenProducto.objects.filter(id=img.id).exists())
 
     def test_paginas_publicas_y_edicion_responden(self):
@@ -194,3 +195,22 @@ class VariasFotosPorColorTests(TestCase):
         self.assertIn('multiple', html)
         r = self.client.post(reverse('filtrar_productos'), data='{}', content_type='application/json')
         self.assertEqual(r.status_code, 200)
+
+
+class CsrfFalloTests(TestCase):
+    def setUp(self):
+        self.client = Client(enforce_csrf_checks=True)
+
+    def test_post_sin_token_redirige_al_login_con_mensaje(self):
+        r = self.client.post(reverse('logear'), {'username': 'x', 'password': 'y'})
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(r.url, '/login/')
+        msgs = [str(m) for m in get_messages(r.wsgi_request)]
+        self.assertIn('Tu sesión expiró. Vuelve a intentarlo.', msgs)
+
+    def test_post_ajax_sin_token_devuelve_403_json(self):
+        r = self.client.post(reverse('logear'), {'username': 'x'},
+                             HTTP_X_REQUESTED_WITH='XMLHttpRequest')
+        self.assertEqual(r.status_code, 403)
+        self.assertEqual(r.json()['error'], 'csrf')
+        self.assertEqual(r.json()['redirect'], '/login/')

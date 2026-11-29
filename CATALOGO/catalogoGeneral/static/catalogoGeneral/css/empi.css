@@ -189,7 +189,7 @@ body.sheet-open { overflow: hidden; }
 .card-link { display: block; text-decoration: none; padding: 10px 10px 14px; border-radius: 14px; transform-style: preserve-3d; }
 .card-idx { position: absolute; left: 12px; top: 8px; z-index: 2; font-family: var(--font); font-stretch: 125%; font-weight: 900; font-size: 1.5rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px var(--ink); opacity: .45; transform: translateZ(12px); }
 .card-media { display: block; position: relative; padding: 14px 6px 0; }
-.card-media .disc { background: var(--bone); transform: translateZ(26px); box-shadow: none; }
+.card-media .disc { background: var(--hueso); transform: translateZ(26px); box-shadow: none; }
 .card-media .disc img { padding: 7%; }
 .badge { position: absolute; right: 0; top: 0; z-index: 3; background: var(--brand); color: #fff; font-family: var(--font); font-stretch: 125%; font-weight: 800; font-size: .7rem; padding: 4px 9px; border-radius: 99px; transform: translateZ(40px); }
 .badge--inline { position: static; display: inline-block; transform: none; font-size: .78rem; padding: 5px 12px; }
@@ -425,3 +425,24 @@ a.chip-cat[aria-current="page"] { background: var(--ink); color: var(--bone); }
 .flist--links li { display: block; padding: 4px 0; }
 .flist--links a { text-decoration: none; }
 .flist--links a:hover { color: #fff; text-decoration: underline; }
+
+/* ---------- Mas vendidos ---------- */
+.mv { padding: 44px 0 8px; }
+.mv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.mv-track-wrap { margin-top: 20px; }
+.mv-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px var(--pad) 22px; margin: 0 calc(var(--pad) * -1); scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.mv-track::-webkit-scrollbar { display: none; }
+.mv-track .card { flex: none; width: 62vw; max-width: 260px; scroll-snap-align: center; }
+.mv-hint { display: flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--gray-t); font-size: .78rem; }
+
+@media (min-width: 600px) {
+  .mv-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow: visible; scroll-snap-type: none; padding: 0; margin: 0; }
+  .mv-track .card { width: auto; max-width: none; }
+  .mv-hint { display: none; }
+}
+@media (min-width: 900px) {
+  .mv { padding: 72px 0 8px; }
+  .mv-track { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+  .mv-track .card .card-title { font-size: .86rem; }
+  .mv-track .card .price strong { font-size: 1.1rem; }
+}

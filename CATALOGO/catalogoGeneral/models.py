@@ -70,6 +70,8 @@ class Producto(models.Model):
     stock = models.PositiveIntegerField(default=0)
     fecha_creacion = models.DateTimeField(auto_now_add=True)
     activo = models.BooleanField(default=True)
+    es_mas_vendido = models.BooleanField('Más vendido', default=False)
+    orden_mas_vendido = models.PositiveIntegerField('Orden en más vendidos', default=0)
         
     def __str__(self):
         return f"{self.modelo}"

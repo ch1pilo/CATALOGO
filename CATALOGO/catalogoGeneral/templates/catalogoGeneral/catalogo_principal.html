@@ -4,3 +4,38 @@
 {% block hero_sub %}Calzado deportivo y casual con las últimas tendencias y marcas exclusivas.{% endblock %}
 {% block cat_titulo %}Nuestros <span class="accent-ink">zapatos</span>{% endblock %}
 {% block filtro_url %}{% url 'filtrar_productos' %}{% endblock %}
+
+{% block mas_vendidos %}{% load static %}
+{% if mas_vendidos %}
+  <section class="mv" id="mas-vendidos" aria-labelledby="mv-title">
+    <div class="container">
+      <div class="mv-head">
+        <h2 class="display sec-title" id="mv-title">Más <span class="accent-ink">vendidos</span></h2>
+        <p class="mv-hint">Desliza <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+      </div>
+      <div class="mv-track-wrap">
+        <div class="mv-track" role="list" aria-label="Productos más vendidos">
+          {% for producto in mas_vendidos %}
+          <article class="card{% if producto.stock == 2 %} is-out{% endif %}">
+            <a class="card-link" href="{% url 'zapato_detalle' producto.id %}" draggable="false">
+              <span class="card-idx" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+              <span class="card-media">
+                <span class="disc">{% with producto.imagenes.first as imagen %}{% if imagen %}<img src="{{ imagen.imagen.url }}" alt="{{ producto.modelo.marca.nombre }} {{ producto.modelo.nombre }}" loading="lazy" draggable="false">{% else %}<img src="{% static 'img/logoPng.webp' %}" alt="{{ producto.modelo.marca.nombre }} {{ producto.modelo.nombre }}" loading="lazy" draggable="false">{% endif %}{% endwith %}</span>
+                {% if producto.precio_descuento %}{% widthratio producto.precio_descuento producto.precio 100 as razon %}<span class="badge">{{ razon|add:"-100" }}%</span>{% endif %}
+              </span>
+              <span class="card-body">
+                <span class="brand-tag">{{ producto.modelo.marca.nombre }}</span>
+                <h3 class="card-title">{{ producto.modelo.nombre }}</h3>
+                <span class="price">{% if producto.precio_descuento %}<strong>${{ producto.precio_descuento|floatformat:'-2u' }}</strong><s aria-label="Precio anterior">${{ producto.precio|floatformat:'-2u' }}</s>{% else %}<strong>${{ producto.precio|floatformat:'-2u' }}</strong>{% endif %}</span>
+                <span class="dots" role="group" aria-label="Colores disponibles">{% for color in producto.colores.all|slice:":4" %}<span class="dot" style="--c: {{ color.codigo_hex }}" role="img" aria-label="Color {{ color.nombre }}"></span>{% endfor %}{% if producto.colores.all|length > 4 %}<span class="dots-more">+{{ producto.colores.all|length|add:"-4" }}</span>{% endif %}</span>
+                {% if producto.stock == 0 %}<span class="chip chip-ok">Disponible</span>{% elif producto.stock == 1 %}<span class="chip chip-warn">Pocas unidades</span>{% elif producto.stock == 2 %}<span class="chip chip-out">Agotado</span>{% elif producto.stock == 3 %}<span class="chip chip-soon">Próximamente</span>{% endif %}
+              </span>
+            </a>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+{% endif %}
+{% endblock %}
