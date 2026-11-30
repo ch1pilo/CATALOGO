@@ -47,10 +47,12 @@ Estado de stock (como lo guarda el panel): 0 Disponible, 1 Pocas unidades, 2 Ago
         <button class="cf-arrow cf-prev" type="button" aria-label="Foto anterior"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button class="cf-arrow cf-next" type="button" aria-label="Foto siguiente"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
+      {% if producto.imagenes.all %}<button class="gal-zoom" type="button" id="gal-zoom" aria-label="Ampliar foto"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.7-4.7M11 8v6M8 11h6"/></svg></button>{% endif %}
       <div class="cf-controls">
         <div class="cf-dots" id="gal-dots"></div>
       </div>
       <p class="swipe-hint"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg> Desliza para girar</p>
+      {% if producto.imagenes.all %}<p class="swipe-hint zoom-hint"><span class="h-touch">Toca la foto para ampliarla.</span><span class="h-mouse">Pasa el cursor para acercar y haz clic para ver a pantalla completa.</span></p>{% endif %}
     </section>
 
     <section class="prod-info" aria-labelledby="p-name">
@@ -68,9 +70,7 @@ Estado de stock (como lo guarda el panel): 0 Disponible, 1 Pocas unidades, 2 Ago
       <p>{% if producto.stock == 0 %}<span class="chip chip-ok">Disponible</span>{% elif producto.stock == 1 %}<span class="chip chip-warn">Pocas unidades</span>{% elif producto.stock == 2 %}<span class="chip chip-out">Agotado</span>{% elif producto.stock == 3 %}<span class="chip chip-soon">Próximamente</span>{% endif %}</p>
       {% if producto.modelo.descripcion %}<p class="p-desc">{{ producto.modelo.descripcion }}</p>{% endif %}
 
-      <form id="contactForm" method="POST" action="{% url 'mensaje_wasap' %}">
-        {% csrf_token %}
-        <input type="hidden" name="productoSeleccionado" value="{{ producto.id }}" id="productoSeleccionadoInput">
+      <div class="p-options">
         {% if producto.colores.all %}
         <fieldset class="opt">
           <legend>Color: <b id="p-color-name">{{ primero.nombre }}</b></legend>
@@ -86,17 +86,17 @@ Estado de stock (como lo guarda el panel): 0 Disponible, 1 Pocas unidades, 2 Ago
           <legend>Talla</legend>
           <div class="sizes" id="p-sizes">
             {% for talla in producto.tallas.all|dictsort:"orden" %}
-            <label class="size"><input class="sr-only" type="radio" name="talla" value="{{ talla.valor }}"><span>{{ talla.valor }}</span></label>
+            <label class="size"><input class="sr-only" type="radio" name="talla" value="{{ talla.valor }}" data-id="{{ talla.id }}"><span>{{ talla.valor }}</span></label>
             {% endfor %}
           </div>
         </fieldset>
         {% endif %}
 
         <div class="p-actions">
-          <button class="btn btn-wa desk-only" type="submit"{% if producto.stock == 2 %} disabled{% endif %}><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.8.8c-.9-.3-1.9-1.3-2.2-2.2l.8-.8-1-2L9 9.5z"/></svg><span class="wa-text">{% if producto.stock == 2 %}Agotado{% else %}Pedir por WhatsApp{% endif %}</span></button>
+          <button class="btn desk-only{% if producto.stock != 2 %} js-add{% endif %}" type="button" data-id="{{ producto.id }}"{% if producto.stock == 2 %} disabled{% endif %}><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/></svg>{% if producto.stock == 2 %}Agotado{% else %}Agregar al carrito{% endif %}</button>
           <button class="btn btn-outline js-share" type="button"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg> Compartir</button>
         </div>
-      </form>
+      </div>
 
       <div class="url-pill">
         <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
@@ -128,6 +128,10 @@ Estado de stock (como lo guarda el panel): 0 Disponible, 1 Pocas unidades, 2 Ago
 {% block barra_inferior %}
 <div class="buybar" id="buybar">
   <div class="buybar-price"><span>Precio</span><strong>${{ producto.precio_descuento|default:producto.precio|floatformat:'-2u' }}</strong></div>
-  <button class="btn btn-wa" type="submit" form="contactForm"{% if producto.stock == 2 %} disabled{% endif %}><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.8.8c-.9-.3-1.9-1.3-2.2-2.2l.8-.8-1-2L9 9.5z"/></svg><span class="wa-text">{% if producto.stock == 2 %}Agotado{% else %}Pedir por WhatsApp{% endif %}</span></button>
+  <button class="btn{% if producto.stock != 2 %} js-add{% endif %}" type="button" data-id="{{ producto.id }}"{% if producto.stock == 2 %} disabled{% endif %}><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/></svg>{% if producto.stock == 2 %}Agotado{% else %}Agregar al carrito{% endif %}</button>
 </div>
 {% endblock %}
+
+{% block capas %}{% include 'zoom_visor.html' %}{% endblock %}
+
+{% block scripts_fin %}<script src="{% static 'catalogoGeneral/js/zoom.js' %}"></script>{% endblock %}

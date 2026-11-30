@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141118">
+<title>Maqueta: zoom y carrito (detalle) — EMPI Shoes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body class="page-producto">
+<!-- Pantalla 1 de 2: detalle de producto (aquí vive el ZOOM). Pantalla 2: catalogo.html (tarjetas + agregar). -->
+<header class="site-header">
+  <div class="container header-in">
+    <a class="icon-btn header-back" href="catalogo.html" aria-label="Volver al catálogo"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+    <a class="brand" href="#"><img src="../../CATALOGO/catalogoGeneral/static/img/logoPng.webp" alt="" width="36" height="36"><span class="brand-name">EMPI <b>Shoes</b></span></a>
+    <nav class="desk-nav" aria-label="Principal">
+      <a href="catalogo.html" >Zapatos</a>
+      <a href="#">Ropa</a>
+      <a href="#">Accesorios</a>
+      <a href="#">Ofertas</a>
+      <a href="#">Contacto</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn js-open-cart" type="button" aria-label="Abrir carrito, 0 productos" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/></svg><span class="cart-count is-empty" id="cart-count" aria-hidden="true">0</span></button>
+    </div>
+  </div>
+</header>
+
+
+<main id="main">
+  <div class="container">
+    <nav class="crumbs" aria-label="Ruta">
+      <a href="catalogo.html">Catálogo</a><span aria-hidden="true">/</span><span aria-current="page">Adidas Retro Runner</span>
+    </nav>
+  </div>
+
+  <div class="container prod" data-product="retro">
+    <section class="stage-panel dark" aria-label="Galería del producto">
+      <div class="gal" id="gal" data-gallery>
+        <div class="gal-track" id="gal-track">
+          <div class="gal-slide">
+            <button class="gal-open" type="button" aria-label="Ampliar foto 1 de 3"><img src="../../CATALOGO/media/productos/2025/08/27/retro_1.jpg" alt="Adidas Retro Runner, foto 1" draggable="false"><span class="gal-lupa" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.7-4.7M11 8v6M8 11h6"/></svg></span></button>
+          </div>
+          <div class="gal-slide">
+            <button class="gal-open" type="button" aria-label="Ampliar foto 2 de 3"><img src="../../CATALOGO/media/productos/2025/08/27/retro_2.jpg" alt="Adidas Retro Runner, foto 2" draggable="false"><span class="gal-lupa" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.7-4.7M11 8v6M8 11h6"/></svg></span></button>
+          </div>
+          <div class="gal-slide">
+            <button class="gal-open" type="button" aria-label="Ampliar foto 3 de 3"><img src="../../CATALOGO/media/productos/2025/08/23/aire_force_1.jpg" alt="Adidas Retro Runner, foto 3" draggable="false"><span class="gal-lupa" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.7-4.7M11 8v6M8 11h6"/></svg></span></button>
+          </div>
+        </div>
+        <button class="gal-arrow gal-prev" type="button" id="gal-prev" aria-label="Foto anterior"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="gal-arrow gal-next" type="button" id="gal-next" aria-label="Foto siguiente"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="gal-controls"><div id="gal-dots" role="group" aria-label="Fotos del producto"></div></div>
+      <p class="gal-hint"><span class="h-touch">Toca la foto para ampliarla. Desliza para ver más fotos.</span><span class="h-mouse">Pasa el cursor para acercar y haz clic para ver a pantalla completa.</span></p>
+    </section>
+
+    <section class="prod-info" aria-labelledby="p-name">
+      <p class="brand-tag brand-tag--lg">Adidas</p>
+      <h1 class="display p-name" id="p-name">Retro Runner</h1>
+      <div class="p-priceline">
+        <strong class="p-price">$78</strong>
+      </div>
+      <p><span class="chip chip-ok">Disponible</span></p>
+      <p class="p-desc">Zapatilla casual de estilo retro, suela cómoda para todo el día.</p>
+
+      <dl class="p-facts">
+        <div><dt>Colores</dt><dd><span class="dot c-azul" role="img" aria-label="Azul"></span><span class="dot c-blanco" role="img" aria-label="Blanco"></span><span class="dot c-negro" role="img" aria-label="Negro"></span></dd></div>
+        <div><dt>Tallas</dt><dd>38, 39, 40, 41, 42, 43</dd></div>
+      </dl>
+      <p class="p-note">Elige talla y color al agregar al carrito.</p>
+
+      <div class="p-actions desk-only">
+        <button class="btn js-add" type="button" data-id="retro"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/></svg> Agregar al carrito</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container"><p>&copy; 2026 EMPI Shoes. Maqueta para aprobación, no es el sitio real.</p></div>
+</footer>
+
+<div class="buybar mobile-only" id="buybar">
+  <div class="buybar-price"><span>Precio</span><strong>$78</strong></div>
+  <button class="btn js-add" type="button" data-id="retro"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/></svg> Agregar al carrito</button>
+</div>
+
+<!-- VISOR DE ZOOM a pantalla completa -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Foto ampliada" aria-hidden="true">
+  <div class="viewer-bar">
+    <span class="viewer-count" id="viewer-count" aria-live="polite"></span>
+    <button class="viewer-close" type="button" id="viewer-close" aria-label="Cerrar visor"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> Cerrar</button>
+  </div>
+  <div class="viewer-stage" id="viewer-stage">
+    <img class="viewer-img" id="viewer-img" src="" alt="" draggable="false">
+    <button class="viewer-nav viewer-prev" type="button" id="viewer-prev" aria-label="Foto anterior"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="viewer-nav viewer-next" type="button" id="viewer-next" aria-label="Foto siguiente"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="viewer-tools">
+    <button class="viewer-tool-zoom" type="button" id="viewer-out" aria-label="Alejar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.7-4.7M8 11h6"/></svg></button>
+    <button class="viewer-tool-zoom" type="button" id="viewer-reset" aria-label="Ajustar a la pantalla"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="viewer-tool-zoom" type="button" id="viewer-in" aria-label="Acercar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.7-4.7M11 8v6M8 11h6"/></svg></button>
+    <p class="viewer-hint"><span class="h-touch">Pellizca para ampliar, doble toque para acercar o alejar</span><span class="h-mouse">Rueda del mouse o botones para ampliar, doble clic para acercar, arrastra para mover</span></p>
+  </div>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+
+<!-- HOJA: elegir talla, color y cantidad (celular: hoja inferior; escritorio: ventana centrada) -->
+<section class="sheet sheet-add" id="sheet-add" role="dialog" aria-modal="true" aria-labelledby="add-title" aria-hidden="true">
+  <div class="sheet-head">
+    <h2 class="panel-title" id="add-title">Elige tus opciones</h2>
+    <button class="icon-btn js-close" type="button" aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <form id="add-form" class="sheet-form" novalidate>
+    <div class="sheet-body">
+      <div class="sheet-prod">
+        <img id="add-img" src="" alt="" width="72" height="72">
+        <div>
+          <span class="brand-tag" id="add-brand"></span>
+          <strong id="add-name"></strong>
+          <span class="price" id="add-price"></span>
+        </div>
+      </div>
+      <fieldset class="opt">
+        <legend>Color: <b id="add-color-name">sin elegir</b></legend>
+        <div class="swatches" id="add-colors"></div>
+      </fieldset>
+      <fieldset class="opt">
+        <legend>Talla: <b id="add-size-name">sin elegir</b></legend>
+        <div class="sizes" id="add-sizes"></div>
+      </fieldset>
+      <div class="opt">
+        <span class="opt-label" id="add-qty-label">Cantidad</span>
+        <div class="qty" role="group" aria-labelledby="add-qty-label">
+          <button type="button" id="add-minus" aria-label="Quitar una unidad"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <output id="add-qty" aria-live="polite">1</output>
+          <button type="button" id="add-plus" aria-label="Agregar una unidad"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </div>
+      <p class="form-error" id="add-error" role="alert" hidden></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-block" type="submit" id="add-submit"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/></svg> <span id="add-submit-text">Agregar al carrito</span></button>
+    </div>
+  </form>
+</section>
+
+<!-- PANEL DEL CARRITO (celular: hoja inferior; escritorio: panel lateral) -->
+<section class="sheet sheet-cart" id="sheet-cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+  <div class="sheet-head">
+    <h2 class="panel-title" id="cart-title">Tu pedido <span id="cart-title-n"></span></h2>
+    <button class="icon-btn js-close" type="button" aria-label="Cerrar el carrito"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <ul class="cart-list" id="cart-list" aria-label="Productos del carrito"></ul>
+    <div class="cart-empty" id="cart-empty" hidden>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/></svg>
+      <strong>Tu carrito está vacío</strong>
+      <p>Agrega zapatos desde el catálogo y envía tu pedido por WhatsApp.</p>
+      <a class="btn" href="catalogo.html" data-close-layers>Volver al catálogo</a>
+    </div>
+  </div>
+  <div class="sheet-foot" id="cart-foot">
+    <div class="cart-total"><span>Total</span><strong id="cart-total">$0</strong></div>
+    <!-- En el sistema real el número de WhatsApp sale de la BD/configuración de la tienda (no va fijo aquí)
+         y el backend revalida los precios antes de armar el mensaje. En la maqueta el número es de ejemplo. -->
+    <a class="btn btn-wa btn-block" id="cart-send" href="#" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.8.8c-.9-.3-1.9-1.3-2.2-2.2l.8-.8-1-2L9 9.5z"/></svg> Enviar pedido por WhatsApp</a>
+    <p class="cart-note">Los precios se confirman por WhatsApp antes de pagar.</p>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span></span></div>
+
+<script src="app.js"></script>
+</body>
+</html>

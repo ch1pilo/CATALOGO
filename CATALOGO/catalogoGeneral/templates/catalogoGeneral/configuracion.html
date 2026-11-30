@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración de la tienda</title>
+    <link rel="stylesheet" href="{% static 'catalogoGeneral/css/style.css' %}">
+</head>
+
+<body>
+    <header>
+        <div class="container header-container" >
+            <div class="header-content">
+                <h1>Gestión de Catálogo</h1>
+            </div>
+
+            {% if user.is_authenticated %}
+            <a href="{% url 'logout' %}">Cerrar Sesión</a>
+            {% endif %}
+        </div>
+    </header>
+
+    {% if messages %}
+    {% for message in messages %}
+        <div  class="alerta">
+            {{ message }}
+        </div>
+    {% endfor %}
+    {% endif %}
+
+    <div class="container">
+        <ul class="nav-tabs">
+            <li><a href="{% url 'gestion_marcas' %}" class="tab-link">Marcas</a></li>
+            <li><a href="{% url 'gestion_modelos' %}" class="tab-link">Modelos</a></li>
+            <li><a href="{% url 'gestion_colores' %}" class="tab-link">Colores</a></li>
+            <li><a href="{% url 'gestion_tallas' %}" class="tab-link">Tallas</a></li>
+            <li><a href="{% url 'gestion_productos' %}" class="tab-link">Productos</a></li>
+            <li><a href="{% url 'gestion_configuracion' %}" class="tab-link active">Configuración</a></li>
+        </ul>
+
+        <div id="configuracion" class="tab-content active">
+            <h2>Configuración de la tienda</h2>
+            <form id="form-configuracion" action="{% url 'gestion_configuracion' %}" method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="{{ form.whatsapp.id_for_label }}">WhatsApp de pedidos</label>
+                    {{ form.whatsapp }}
+                    <small>{{ form.whatsapp.help_text }}. Se usa en el carrito, el botón de WhatsApp y el formulario de contacto.</small>
+                    {% for error in form.whatsapp.errors %}
+                    <div class="alerta">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <button type="submit">Guardar</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

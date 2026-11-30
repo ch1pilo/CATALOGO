@@ -1,5 +1,5 @@
 from django.db import models
-from django.core.validators import MinValueValidator, MaxValueValidator
+from django.core.validators import MinValueValidator, MaxValueValidator, RegexValidator
 
 
 class TipoMarca(models.Model):
@@ -98,3 +98,31 @@ class ImagenProducto(models.Model):
     
     def __str__(self):
         return f"Imagen de {self.producto}"
+
+class ConfiguracionTienda(models.Model):
+    """Configuración de la tienda. Singleton: solo existe un registro (pk=1)."""
+    whatsapp = models.CharField(
+        'WhatsApp de pedidos',
+        max_length=15,
+        validators=[RegexValidator(
+            r'^[1-9][0-9]{9,14}$',
+            'Solo dígitos, con código de país y sin "+" ni espacios (ej. 584126505112).',
+        )],
+        help_text='Solo dígitos con código de país, ej. 584126505112',
+    )
+
+    class Meta:
+        verbose_name = 'Configuración de la tienda'
+        verbose_name_plural = 'Configuración de la tienda'
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    @classmethod
+    def obtener(cls):
+        """Devuelve el registro único; si aún no existe, uno vacío sin guardar."""
+        return cls.objects.filter(pk=1).first() or cls(pk=1, whatsapp='')
+
+    def __str__(self):
+        return f"WhatsApp: {self.whatsapp}"

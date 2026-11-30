@@ -31,6 +31,7 @@
                 {% if producto.stock == 0 %}<span class="chip chip-ok">Disponible</span>{% elif producto.stock == 1 %}<span class="chip chip-warn">Pocas unidades</span>{% elif producto.stock == 2 %}<span class="chip chip-out">Agotado</span>{% elif producto.stock == 3 %}<span class="chip chip-soon">Próximamente</span>{% endif %}
               </span>
             </a>
+            {% if producto.stock == 2 %}<button class="btn card-add" type="button" disabled>Agotado</button>{% else %}<button class="btn card-add js-add" type="button" data-id="{{ producto.id }}" aria-label="Agregar {{ producto.modelo.marca.nombre }} {{ producto.modelo.nombre }} al carrito"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/></svg> Agregar</button>{% endif %}
           </article>
           {% endfor %}
         </div>

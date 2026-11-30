@@ -1,0 +1,68 @@
+{% comment %}
+Hojas del carrito (en todas las páginas públicas): "Elige tus opciones" (talla, color, cantidad) y panel del carrito.
+Las llena carrito.js. El navegador solo guarda id, talla, color y cantidad; precios y WhatsApp vienen del backend.
+{% endcomment %}
+<div class="backdrop" id="backdrop"></div>
+
+<section class="sheet sheet-add" id="sheet-add" role="dialog" aria-modal="true" aria-labelledby="add-title" aria-hidden="true" data-url-producto="{% url 'carrito_producto' 0 %}">
+  <div class="sheet-head">
+    <h2 class="panel-title" id="add-title">Elige tus opciones</h2>
+    <button class="icon-btn js-close" type="button" aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <form id="add-form" class="sheet-form" novalidate>
+    {% csrf_token %}
+    <div class="sheet-body">
+      <div class="sheet-prod">
+        <img id="add-img" src="" alt="" width="72" height="72">
+        <div>
+          <span class="brand-tag" id="add-brand"></span>
+          <strong id="add-name"></strong>
+          <span class="price" id="add-price"></span>
+        </div>
+      </div>
+      <fieldset class="opt" id="add-colors-box">
+        <legend>Color: <b id="add-color-name">sin elegir</b></legend>
+        <div class="swatches" id="add-colors"></div>
+      </fieldset>
+      <fieldset class="opt" id="add-sizes-box">
+        <legend>Talla: <b id="add-size-name">sin elegir</b></legend>
+        <div class="sizes" id="add-sizes"></div>
+      </fieldset>
+      <div class="opt">
+        <span class="opt-label" id="add-qty-label">Cantidad</span>
+        <div class="qty" role="group" aria-labelledby="add-qty-label">
+          <button type="button" id="add-minus" aria-label="Quitar una unidad"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <output id="add-qty" aria-live="polite">1</output>
+          <button type="button" id="add-plus" aria-label="Agregar una unidad"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </div>
+      <p class="form-error" id="add-error" role="alert" hidden></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-block" type="submit" id="add-submit"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/></svg> <span id="add-submit-text">Agregar al carrito</span></button>
+    </div>
+  </form>
+</section>
+
+<section class="sheet sheet-cart" id="sheet-cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" data-url-validar="{% url 'carrito_validar' %}">
+  <div class="sheet-head">
+    <h2 class="panel-title" id="cart-title">Tu pedido <span id="cart-title-n"></span></h2>
+    <button class="icon-btn js-close" type="button" aria-label="Cerrar el carrito"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <ul class="cart-list" id="cart-list" aria-label="Productos del carrito"></ul>
+    <div class="cart-empty" id="cart-empty" hidden>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/></svg>
+      <strong>Tu carrito está vacío</strong>
+      <p>Agrega productos desde el catálogo y envía tu pedido por WhatsApp.</p>
+      <a class="btn" href="{% url 'catalogo_principal' %}" data-close-layers>Volver al catálogo</a>
+    </div>
+  </div>
+  <div class="sheet-foot" id="cart-foot">
+    <p class="form-error" id="cart-error" role="alert" hidden></p>
+    <button class="btn btn-outline btn-block cart-clean" type="button" id="cart-clean" hidden>Quitar no disponibles</button>
+    <div class="cart-total"><span>Total</span><strong id="cart-total">$0</strong></div>
+    <button class="btn btn-wa btn-block" id="cart-send" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.8.8c-.9-.3-1.9-1.3-2.2-2.2l.8-.8-1-2L9 9.5z"/></svg> Enviar pedido por WhatsApp</button>
+    <p class="cart-note">Los precios se confirman por WhatsApp antes de pagar.</p>
+  </div>
+</section>

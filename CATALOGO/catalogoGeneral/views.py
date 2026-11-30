@@ -4,7 +4,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required, login_required
 from django.http import JsonResponse
 from django.urls import reverse
-from .models import Producto, Modelo, Color, Talla, Marca, ImagenProducto, TipoMarca
+from .models import Producto, Modelo, Color, Talla, Marca, ImagenProducto, TipoMarca, ConfiguracionTienda
+from .forms import ConfiguracionTiendaForm
 from .imagenes import agregar_imagenes, eliminar_imagen, MAX_FOTOS_POR_COLOR
 from django.views.decorators.http import require_POST
 import json
@@ -327,6 +328,20 @@ def eliminar_modelo(request, modelo_id):
                                                 'accion' : 'Modelo Eliminado',
                                                 'nombre' : nombre_modelo,
                                                  })
+
+@login_required
+def gestion_configuracion(request):
+    """Configuración de la tienda (hoy: número de WhatsApp de pedidos). Un solo registro."""
+    config = ConfiguracionTienda.obtener()
+    if request.method == 'POST':
+        form = ConfiguracionTiendaForm(request.POST, instance=config)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Configuración guardada.')
+            return redirect('gestion_configuracion')
+    else:
+        form = ConfiguracionTiendaForm(instance=config)
+    return render(request, 'configuracion.html', {'form': form})
 
 @login_required
 def gestion_colores(request):

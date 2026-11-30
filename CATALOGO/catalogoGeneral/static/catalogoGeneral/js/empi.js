@@ -19,6 +19,8 @@
     toastTimer = setTimeout(function () { t.classList.remove('is-show'); }, 2600);
   }
 
+  window.empiToast = toast;
+
   /* ---------- coverflow 3D ---------- */
   function Coverflow(root, opts) {
     opts = opts || {};
@@ -152,6 +154,7 @@
     }
 
     self.go = go;
+    self.index = function () { return active; };
     self.refresh = function () { bindItems(); active = 0; renderDots(); layout(); if (opts.onChange) opts.onChange(0, items[0]); start(); };
     self.setPaused = function (p) { userPaused = p; if (p) stop(); else start(); };
     bindItems(); renderDots(); layout(); start();
@@ -254,6 +257,13 @@
       return '';
     };
 
+    /* ----- boton Agregar (carrito.js escucha .js-add); agotado = deshabilitado ----- */
+    var ICONO_CARRITO = '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/></svg>';
+    var botonAgregar = function (p, nombre) {
+      if (p.stock === 2) return '<button class="btn card-add" type="button" disabled>Agotado</button>';
+      return '<button class="btn card-add js-add" type="button" data-id="' + esc(p.id) + '" aria-label="Agregar ' + nombre + ' al carrito">' + ICONO_CARRITO + ' Agregar</button>';
+    };
+
     /* ----- tarjeta: misma estructura que catalogo_publico_base.html ----- */
     var tarjetaHTML = function (p, idx) {
       var precio = Number(p.precio) || 0;
@@ -283,7 +293,7 @@
         '<span class="price">' + precioHTML + '</span>' +
         '<span class="dots" role="group" aria-label="Colores disponibles">' + dots + '</span>' +
         chipStock(p.stock) +
-        '</span></a></article>';
+        '</span></a>' + botonAgregar(p, nombre) + '</article>';
     };
 
     var actualizarContador = function (n) {
@@ -446,6 +456,12 @@
       void galTrack.offsetWidth;
       galTrack.classList.add('spin');
     });
+    /* galeria expuesta para el visor de zoom (zoom.js): fotos del color elegido e indice activo */
+    window.EmpiProducto = {
+      fotos: function () { return $$('.cf-item img', galTrack).map(function (im) { return { src: im.getAttribute('src'), alt: im.alt }; }); },
+      activo: function () { return gal.index(); },
+      ir: function (i) { gal.go(i, false); }
+    };
     galTrack.addEventListener('animationend', function () { galTrack.classList.remove('spin'); });
 
     /* compartir: navigator.share o copiar el enlace */

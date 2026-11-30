@@ -70,6 +70,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'catalogoGeneral.context_processors.catalogos_context',
+                'catalogoGeneral.context_processors.config_tienda_context',
                 'django.template.context_processors.media',
             ],
         },

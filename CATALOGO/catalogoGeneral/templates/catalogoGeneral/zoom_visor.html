@@ -1,0 +1,18 @@
+{% comment %}Visor de zoom a pantalla completa del detalle de producto. Lo maneja zoom.js.{% endcomment %}
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Foto ampliada" aria-hidden="true">
+  <div class="viewer-bar">
+    <span class="viewer-count" id="viewer-count" aria-live="polite"></span>
+    <button class="viewer-close" type="button" id="viewer-close" aria-label="Cerrar visor"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> Cerrar</button>
+  </div>
+  <div class="viewer-stage" id="viewer-stage">
+    <img class="viewer-img" id="viewer-img" src="" alt="" draggable="false">
+    <button class="viewer-nav viewer-prev" type="button" id="viewer-prev" aria-label="Foto anterior"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="viewer-nav viewer-next" type="button" id="viewer-next" aria-label="Foto siguiente"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="viewer-tools">
+    <button class="viewer-tool-zoom" type="button" id="viewer-out" aria-label="Alejar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.7-4.7M8 11h6"/></svg></button>
+    <button class="viewer-tool-zoom" type="button" id="viewer-reset" aria-label="Ajustar a la pantalla"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="viewer-tool-zoom" type="button" id="viewer-in" aria-label="Acercar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.7-4.7M11 8v6M8 11h6"/></svg></button>
+    <p class="viewer-hint"><span class="h-touch">Pellizca para ampliar, doble toque para acercar o alejar</span><span class="h-mouse">Rueda del mouse o botones para ampliar, doble clic para acercar, arrastra para mover</span></p>
+  </div>
+</div>

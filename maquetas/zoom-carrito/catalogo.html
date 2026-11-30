@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141118">
+<title>Maqueta: zoom y carrito (catálogo) — EMPI Shoes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body class="page-catalogo">
+<!-- Pantalla 2 de 2: catálogo. Sin lupa en las tarjetas (el zoom está en el detalle); aquí solo "Agregar". -->
+<header class="site-header">
+  <div class="container header-in">
+    
+    <a class="brand" href="#"><img src="../../CATALOGO/catalogoGeneral/static/img/logoPng.webp" alt="" width="36" height="36"><span class="brand-name">EMPI <b>Shoes</b></span></a>
+    <nav class="desk-nav" aria-label="Principal">
+      <a href="catalogo.html" aria-current="page">Zapatos</a>
+      <a href="#">Ropa</a>
+      <a href="#">Accesorios</a>
+      <a href="#">Ofertas</a>
+      <a href="#">Contacto</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn js-open-cart" type="button" aria-label="Abrir carrito, 0 productos" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/></svg><span class="cart-count is-empty" id="cart-count" aria-hidden="true">0</span></button>
+    </div>
+  </div>
+</header>
+
+
+<main id="main">
+  <section class="catalog" aria-labelledby="cat-title">
+    <div class="container">
+      <div class="cat-head">
+        <h1 class="display sec-title" id="cat-title">Zapatos</h1>
+        <span class="count">4 productos</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <a class="card-link" href="index.html" draggable="false">
+            <span class="card-media"><span class="disc"><img src="../../CATALOGO/media/productos/2025/08/27/retro_1.jpg" alt="Adidas Retro Runner" loading="lazy" draggable="false"></span></span>
+            <span class="card-body">
+              <span class="brand-tag">Adidas</span>
+              <h2 class="card-title">Retro Runner</h2>
+              <span class="price"><strong>$78</strong></span>
+              <span class="dots" role="group" aria-label="Colores disponibles"><span class="dot c-azul" role="img" aria-label="Color azul"></span><span class="dot c-blanco" role="img" aria-label="Color blanco"></span><span class="dot c-negro" role="img" aria-label="Color negro"></span></span>
+              <span class="chip chip-ok">Disponible</span>
+            </span>
+          </a>
+          <button class="btn card-add js-add" type="button" data-id="retro"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/></svg> Agregar</button>
+        </article>
+
+        <article class="card">
+          <a class="card-link" href="index.html" draggable="false">
+            <span class="card-media"><span class="disc"><img src="../../CATALOGO/media/productos/2025/08/23/aire_force_1.jpg" alt="Nike Air Force 1" loading="lazy" draggable="false"></span></span>
+            <span class="card-body">
+              <span class="brand-tag">Nike</span>
+              <h2 class="card-title">Air Force 1</h2>
+              <span class="price"><strong>$95</strong></span>
+              <span class="dots" role="group" aria-label="Colores disponibles"><span class="dot c-blanco" role="img" aria-label="Color blanco"></span><span class="dot c-negro" role="img" aria-label="Color negro"></span></span>
+              <span class="chip chip-warn">Pocas unidades</span>
+            </span>
+          </a>
+          <button class="btn card-add js-add" type="button" data-id="af1"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/></svg> Agregar</button>
+        </article>
+
+        <article class="card">
+          <a class="card-link" href="index.html" draggable="false">
+            <span class="card-media"><span class="disc"><img src="../../CATALOGO/media/productos/2025/08/27/descarga_1.jpg" alt="Adidas Boost 350" loading="lazy" draggable="false"></span><span class="badge">-14%</span></span>
+            <span class="card-body">
+              <span class="brand-tag">Adidas</span>
+              <h2 class="card-title">Boost 350</h2>
+              <span class="price"><strong>$120</strong><s aria-label="Precio anterior">$140</s></span>
+              <span class="dots" role="group" aria-label="Colores disponibles"><span class="dot c-negro" role="img" aria-label="Color negro"></span><span class="dot c-gris" role="img" aria-label="Color gris"></span></span>
+              <span class="chip chip-ok">Disponible</span>
+            </span>
+          </a>
+          <button class="btn card-add js-add" type="button" data-id="boost"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/></svg> Agregar</button>
+        </article>
+
+        <article class="card is-out">
+          <a class="card-link" href="index.html" draggable="false">
+            <span class="card-media"><span class="disc"><img src="../../CATALOGO/media/productos/2025/08/27/retro_2.jpg" alt="Nike Court Vision" loading="lazy" draggable="false"></span></span>
+            <span class="card-body">
+              <span class="brand-tag">Nike</span>
+              <h2 class="card-title">Court Vision</h2>
+              <span class="price"><strong>$72</strong></span>
+              <span class="dots" role="group" aria-label="Colores disponibles"><span class="dot c-blanco" role="img" aria-label="Color blanco"></span><span class="dot c-rojo" role="img" aria-label="Color rojo"></span></span>
+              <span class="chip chip-out">Agotado</span>
+            </span>
+          </a>
+          <button class="btn card-add" type="button" disabled>Agotado</button>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container"><p>&copy; 2026 EMPI Shoes. Maqueta para aprobación, no es el sitio real.</p></div>
+</footer>
+
+<nav class="bottom-nav" aria-label="Navegación principal">
+  <a href="#"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a>
+  <a href="catalogo.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Catálogo</span></a>
+  <a href="#"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><span>Ofertas</span></a>
+  <a href="#"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/></svg><span>Contacto</span></a>
+</nav>
+
+<div class="backdrop" id="backdrop"></div>
+
+<!-- HOJA: elegir talla, color y cantidad (celular: hoja inferior; escritorio: ventana centrada) -->
+<section class="sheet sheet-add" id="sheet-add" role="dialog" aria-modal="true" aria-labelledby="add-title" aria-hidden="true">
+  <div class="sheet-head">
+    <h2 class="panel-title" id="add-title">Elige tus opciones</h2>
+    <button class="icon-btn js-close" type="button" aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <form id="add-form" class="sheet-form" novalidate>
+    <div class="sheet-body">
+      <div class="sheet-prod">
+        <img id="add-img" src="" alt="" width="72" height="72">
+        <div>
+          <span class="brand-tag" id="add-brand"></span>
+          <strong id="add-name"></strong>
+          <span class="price" id="add-price"></span>
+        </div>
+      </div>
+      <fieldset class="opt">
+        <legend>Color: <b id="add-color-name">sin elegir</b></legend>
+        <div class="swatches" id="add-colors"></div>
+      </fieldset>
+      <fieldset class="opt">
+        <legend>Talla: <b id="add-size-name">sin elegir</b></legend>
+        <div class="sizes" id="add-sizes"></div>
+      </fieldset>
+      <div class="opt">
+        <span class="opt-label" id="add-qty-label">Cantidad</span>
+        <div class="qty" role="group" aria-labelledby="add-qty-label">
+          <button type="button" id="add-minus" aria-label="Quitar una unidad"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <output id="add-qty" aria-live="polite">1</output>
+          <button type="button" id="add-plus" aria-label="Agregar una unidad"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </div>
+      <p class="form-error" id="add-error" role="alert" hidden></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-block" type="submit" id="add-submit"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/></svg> <span id="add-submit-text">Agregar al carrito</span></button>
+    </div>
+  </form>
+</section>
+
+<!-- PANEL DEL CARRITO (celular: hoja inferior; escritorio: panel lateral) -->
+<section class="sheet sheet-cart" id="sheet-cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+  <div class="sheet-head">
+    <h2 class="panel-title" id="cart-title">Tu pedido <span id="cart-title-n"></span></h2>
+    <button class="icon-btn js-close" type="button" aria-label="Cerrar el carrito"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <ul class="cart-list" id="cart-list" aria-label="Productos del carrito"></ul>
+    <div class="cart-empty" id="cart-empty" hidden>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/></svg>
+      <strong>Tu carrito está vacío</strong>
+      <p>Agrega zapatos desde el catálogo y envía tu pedido por WhatsApp.</p>
+      <a class="btn" href="#main" data-close-layers>Volver al catálogo</a>
+    </div>
+  </div>
+  <div class="sheet-foot" id="cart-foot">
+    <div class="cart-total"><span>Total</span><strong id="cart-total">$0</strong></div>
+    <!-- En el sistema real el número de WhatsApp sale de la BD/configuración de la tienda (no va fijo aquí)
+         y el backend revalida los precios antes de armar el mensaje. En la maqueta el número es de ejemplo. -->
+    <a class="btn btn-wa btn-block" id="cart-send" href="#" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.8.8c-.9-.3-1.9-1.3-2.2-2.2l.8-.8-1-2L9 9.5z"/></svg> Enviar pedido por WhatsApp</a>
+    <p class="cart-note">Los precios se confirman por WhatsApp antes de pagar.</p>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span></span></div>
+
+<script src="app.js"></script>
+</body>
+</html>

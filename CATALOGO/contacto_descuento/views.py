@@ -3,7 +3,7 @@ from urllib.parse import quote_plus
 from django.shortcuts import render
 from django.shortcuts import render, get_object_or_404
 from django.http import JsonResponse
-from catalogoGeneral.models import Producto, Marca, Color
+from catalogoGeneral.models import Producto, Marca, Color, ConfiguracionTienda
 from django.db.models import Q
 from django.views.decorators.csrf import csrf_exempt
 import json
@@ -222,6 +222,7 @@ def mensaje_wasap(request):
         # Detectar si es iOS
         user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
         es_ios = any(term in user_agent for term in ['iphone', 'ipad', 'ipod', 'ios'])
+        whatsapp = ConfiguracionTienda.obtener().whatsapp  # número de la configuración de la tienda
         
         logger.debug(f"User-Agent: {user_agent}")
         logger.debug(f"Es iOS: {es_ios}")
@@ -254,11 +255,11 @@ def mensaje_wasap(request):
                 # Generar URL según el dispositivo
                 if es_ios:
                     # ✅ URL que SÍ funciona en iOS
-                    url_wasap = f"https://wa.me/584126505112?text={mensaje_codificado}"
+                    url_wasap = f"https://wa.me/{whatsapp}?text={mensaje_codificado}"
                     logger.debug(f'URL iOS: {url_wasap}')
                 else:
                     # ✅ URL para Android y otros
-                    url_wasap = f"https://api.whatsapp.com/send?phone=584126505112&text={mensaje_codificado}"
+                    url_wasap = f"https://api.whatsapp.com/send?phone={whatsapp}&text={mensaje_codificado}"
                 
                 if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
                     return JsonResponse({
@@ -285,10 +286,10 @@ def mensaje_wasap(request):
         # Generar URL según el dispositivo
         if es_ios:
             # ✅ URL que SÍ funciona en iOS
-            url_wasap = f"https://web.whatsapp.com/send?phone=584126505112&text={mensaje_codificado}&app_absent=0"
+            url_wasap = f"https://web.whatsapp.com/send?phone={whatsapp}&text={mensaje_codificado}&app_absent=0"
         else:
             # ✅ URL para Android y otros
-            url_wasap = f"https://api.whatsapp.com/send?phone=584126505112&text={mensaje_codificado}"
+            url_wasap = f"https://api.whatsapp.com/send?phone={whatsapp}&text={mensaje_codificado}"
         
         # Detectar si es una petición AJAX
         if request.headers.get('X-Requested-With') == 'XMLHttpRequest':

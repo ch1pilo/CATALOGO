@@ -1,6 +1,7 @@
 # catalog/urls.py
 from django.urls import path
 from . import views
+from . import carrito
 
 urlpatterns = [
     path('modelos/', views.gestion_modelos, name='gestion_modelos'),
@@ -54,6 +55,11 @@ urlpatterns = [
     path('obtener-detalles-producto/<int:producto_id>/', views.obtener_detalles_producto, name='obtener_detalles_producto'),
     path('obtener_tipos_por_marca/<int:marca_id>/', views.obtener_tipos_por_marca, name='obtener_tipos_por_marca'),
     
+    path('carrito/producto/<int:producto_id>/', carrito.carrito_producto, name='carrito_producto'),
+    path('carrito/validar/', carrito.carrito_validar, name='carrito_validar'),
+
+    path('configuracion/', views.gestion_configuracion, name='gestion_configuracion'),
+
     path('login/', views.login, name='login'),
     path('logout/', views.logout, name='logout'),
 

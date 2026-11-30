@@ -24,7 +24,10 @@
       <a href="{% url 'catalogo_descuento' %}"{% if vn == 'catalogo_descuento' %} aria-current="page"{% endif %}>Ofertas</a>
       <a href="{% url 'contacto' %}"{% if vn == 'contacto' %} aria-current="page"{% endif %}>Contacto</a>
     </nav>
-    {% block header_right %}<a class="icon-btn header-wa" href="https://wa.me/584126505112" aria-label="Escribir por WhatsApp"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.8.8c-.9-.3-1.9-1.3-2.2-2.2l.8-.8-1-2L9 9.5z"/></svg></a>{% endblock %}
+    <div class="header-actions">
+    {% block header_right %}<a class="icon-btn header-wa" href="https://wa.me/{{ config_tienda.whatsapp }}" aria-label="Escribir por WhatsApp"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.8.8c-.9-.3-1.9-1.3-2.2-2.2l.8-.8-1-2L9 9.5z"/></svg></a>{% endblock %}
+    <button class="icon-btn js-open-cart" type="button" aria-label="Abrir carrito, 0 productos" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.3"/></svg><span class="cart-count is-empty" id="cart-count" aria-hidden="true">0</span></button>
+    </div>
   </div>
 </header>
 
@@ -61,7 +64,7 @@
         <div>
           <h3>Síguenos</h3>
           <div class="socials">
-            <a href="https://wa.me/+584126505112" aria-label="WhatsApp"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.8.8c-.9-.3-1.9-1.3-2.2-2.2l.8-.8-1-2L9 9.5z"/></svg></a>
+            <a href="https://wa.me/+{{ config_tienda.whatsapp }}" aria-label="WhatsApp"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.8.8c-.9-.3-1.9-1.3-2.2-2.2l.8-.8-1-2L9 9.5z"/></svg></a>
             <a href="https://www.tiktok.com/@empishoes_ve" aria-label="TikTok"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M15 3c.4 2.4 2 4 4.5 4.2"/></svg></a>
             <a href="https://www.facebook.com/100086057366749" aria-label="Facebook"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a>
             <a href="https://www.instagram.com/empishoes.ve?igsh=cjZmejBwaXFtbnp5" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8v.01"/></svg></a>
@@ -84,7 +87,11 @@
 {% endblock %}
 {% endwith %}
 <div class="toast" id="toast" role="status" aria-live="polite"><span></span></div>
+{% include 'carrito_panel.html' %}
+{% block capas %}{% endblock %}
 {% block scripts %}{% endblock %}
 <script src="{% static 'catalogoGeneral/js/empi.js' %}"></script>
+<script src="{% static 'catalogoGeneral/js/carrito.js' %}"></script>
+{% block scripts_fin %}{% endblock %}
 </body>
 </html>
